@@ -6,8 +6,11 @@ import avatarImposter from '../assets/images/avatar_imposter.png'
 import avatarPlayer from '../assets/images/avatar_player.png'
 import { articles } from '../blog/articles'
 import { useI18n } from '../composables/useI18n'
+import { getPromoVideoEmbedUrl } from '../config'
 
 const { locale } = useI18n()
+
+const promoVideoUrl = computed(() => getPromoVideoEmbedUrl(locale.value))
 
 const recentArticles = computed(() => {
   return articles.filter((a) => a.locale === locale.value).slice(0, 3)
@@ -126,6 +129,55 @@ const recentArticles = computed(() => {
                 }}
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Promotional Video Section -->
+    <section class="section promo-video">
+      <div class="container">
+        <div class="promo-video__header">
+          <span class="eyebrow">{{
+            locale === 'es' ? 'Tráiler Oficial' : 'Official Trailer'
+          }}</span>
+          <h2 class="section-title">
+            {{ locale === 'es' ? 'Mira El Impostor en Acción' : 'See The Impostor in Action' }}
+          </h2>
+          <p class="section-subtitle">
+            {{
+              locale === 'es'
+                ? 'Descubre en menos de un minuto cómo se juega, se dan pistas y se desenmascara al espía.'
+                : 'Watch how a round unfolds in under a minute—from secret words to tense accusations.'
+            }}
+          </p>
+        </div>
+
+        <div class="promo-video__frame card">
+          <div class="promo-video__glow promo-video__glow--primary" />
+          <div class="promo-video__glow promo-video__glow--secondary" />
+          <div class="promo-video__player">
+            <iframe
+              :key="promoVideoUrl"
+              :src="promoVideoUrl"
+              :title="
+                locale === 'es'
+                  ? 'Tráiler promocional de El Impostor'
+                  : 'The Impostor Official Promo Video'
+              "
+              loading="lazy"
+              allow="
+                accelerometer;
+                autoplay;
+                clipboard-write;
+                encrypted-media;
+                gyroscope;
+                picture-in-picture;
+                web-share;
+              "
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            />
           </div>
         </div>
       </div>
@@ -646,6 +698,66 @@ const recentArticles = computed(() => {
 
     .duel-card__quote {
       border-left-color: var(--color-danger);
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Promotional Video
+// ---------------------------------------------------------------------------
+.promo-video {
+  &__header {
+    text-align: center;
+    max-width: 640px;
+    margin-inline: auto;
+    margin-bottom: var(--space-2xl);
+  }
+
+  &__frame {
+    position: relative;
+    max-width: 920px;
+    margin-inline: auto;
+    padding: var(--space-sm);
+    background: var(--color-surface);
+    overflow: hidden;
+  }
+
+  &__glow {
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    border-radius: var(--radius-pill);
+    filter: blur(70px);
+    pointer-events: none;
+    opacity: 0.55;
+
+    &--primary {
+      top: -60px;
+      left: -60px;
+      background: var(--color-primary-glow);
+    }
+
+    &--secondary {
+      right: -60px;
+      bottom: -60px;
+      background: var(--color-secondary-glow);
+    }
+  }
+
+  &__player {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--color-dark-bg);
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
     }
   }
 }

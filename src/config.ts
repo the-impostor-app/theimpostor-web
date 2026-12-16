@@ -12,6 +12,16 @@ export const STORE_URLS = {
   ios: 'https://apps.apple.com/us/app/the-impostor-spy-party-game/id6763661603',
 } as const
 
+export const PROMO_VIDEO_IDS = {
+  en: 'K1NW3KrYwDo',
+  es: 'sBekL2SlOlQ',
+} as const
+
+export function getPromoVideoEmbedUrl(locale: 'en' | 'es'): string {
+  const videoId = PROMO_VIDEO_IDS[locale]
+  return `https://www.youtube-nocookie.com/embed/${videoId}?rel=0`
+}
+
 export type Platform = 'ios' | 'android' | 'desktop'
 
 export function detectPlatform(customUa?: string): Platform {
