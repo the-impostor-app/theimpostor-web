@@ -76,6 +76,16 @@ describe('pages routing', () => {
     expect(wrapper.text()).toContain('Pass & Play')
   })
 
+  it('home page displays locale-specific promotional video', async () => {
+    const wrapper = await mountAt('/')
+    expect(wrapper.find('.promo-video iframe').attributes('src')).toContain('K1NW3KrYwDo')
+
+    const buttons = wrapper.findAll('.language-switch__btn')
+    await buttons[1]!.trigger('click')
+    await flushPromises()
+    expect(wrapper.find('.promo-video iframe').attributes('src')).toContain('sBekL2SlOlQ')
+  })
+
   it('navigates to how-to-play page', async () => {
     const wrapper = await mountAt('/how-to-play')
     expect(wrapper.text()).toContain('How to Play The Impostor')

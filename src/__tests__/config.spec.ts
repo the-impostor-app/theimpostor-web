@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest'
 import {
   detectPlatform,
   getPreferredStoreUrl,
+  getPromoVideoEmbedUrl,
+  PROMO_VIDEO_IDS,
   STORE_URLS,
   APP_NAME,
   SITE_URL,
@@ -52,6 +54,17 @@ describe('config', () => {
 
   it('defaults to desktop for other user agents', () => {
     expect(detectPlatform('Mozilla/5.0 (Windows NT 10.0; Win64; x64)')).toBe('desktop')
+  })
+
+  it('returns the right promotional video embed url for each locale', () => {
+    expect(PROMO_VIDEO_IDS.en).toBe('K1NW3KrYwDo')
+    expect(PROMO_VIDEO_IDS.es).toBe('sBekL2SlOlQ')
+    expect(getPromoVideoEmbedUrl('en')).toBe(
+      'https://www.youtube-nocookie.com/embed/K1NW3KrYwDo?rel=0',
+    )
+    expect(getPromoVideoEmbedUrl('es')).toBe(
+      'https://www.youtube-nocookie.com/embed/sBekL2SlOlQ?rel=0',
+    )
   })
 })
 
